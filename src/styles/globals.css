@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Caveat+Brush&family=Manrope:wght@200;300;400;500;600;700;800&display=swap');
+
+:root {
+  --gradient-aurora: linear-gradient(107.96deg, #BECFEE 0%, #71C6E2 50%, #D9F4FA 75%, #BECFEE 100%);
+  --gradient-title: linear-gradient(90deg, #15313D 0%, #3CABDA 100%);
+  --main-content-bg: linear-gradient(112.86deg, rgba(255,255,255,0.4) -6.68%, rgba(255,255,255,0.12) 45.63%, rgba(255,255,255,0.4) 103.45%);
+  --question-bg: linear-gradient(89.72deg, #C6E9F7 0.09%, #E5F8FF 99.91%);
+  --option-default: linear-gradient(89.72deg, rgba(198,233,247,0.1) 0.09%, rgba(229,248,255,0.1) 99.91%);
+  --option-hover: linear-gradient(89.72deg, rgba(198,233,247,0.6) 0.09%, rgba(229,248,255,0.6) 99.91%);
+  --option-selected: linear-gradient(89.72deg, #C6E9F7 0.09%, #E5F8FF 99.91%);
+  --pagination-bg: linear-gradient(89.72deg, #C6E9F7 0.09%, #E5F8FF 99.91%);
+}
+
+@layer base {
+  body {
+    background: #FFFFFF;
+    font-family: 'Inter', system-ui, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Backdrop blur utilities */
+  .backdrop-blur-global {
+    backdrop-filter: blur(200px);
+    -webkit-backdrop-filter: blur(200px);
+  }
+  
+  .backdrop-blur-ellipse {
+    backdrop-filter: blur(440px);
+    -webkit-backdrop-filter: blur(440px);
+  }
+  
+  .backdrop-blur-main-content {
+    backdrop-filter: blur(13.94609260559082px);
+    -webkit-backdrop-filter: blur(13.94609260559082px);
+  }
+  
+  /* Background gradient utilities */
+  .bg-gradient-aurora {
+    background: var(--gradient-aurora);
+  }
+  
+  .bg-question-bg {
+    background: var(--question-bg);
+  }
+  
+  .bg-option-default {
+    background: var(--option-default);
+  }
+  
+  .bg-option-hover {
+    background: var(--option-hover);
+  }
+  
+  .bg-option-selected {
+    background: var(--option-selected);
+  }
+  
+  /* Gradient text utility */
+  .gradient-text {
+    background: var(--gradient-title) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    color: transparent !important;
+    display: inline-block;
+  }
+  
+  /* Specific gradient title class */
+  h1.gradient-title {
+    background: linear-gradient(90deg, #15313D 0%, #3CABDA 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    color: transparent !important;
+  }
+  
+  /* Focus visible ring */
+  .focus-visible-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2;
+  }
+  
+  /* Smart animate utility */
+  .smart-animate {
+    transition: all 300ms ease-out;
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .smart-animate {
+      transition: none;
+    }
+  }
+}
