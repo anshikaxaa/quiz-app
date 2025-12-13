@@ -166,3 +166,5 @@ export const FinalScore: React.FC<FinalScoreProps> = ({ score, onStartAgain }) =
     </MainCanvas>
   );
 };
+
+export default FinalScore;
