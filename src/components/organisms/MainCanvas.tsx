@@ -4,22 +4,47 @@ import Image from 'next/image';
 interface MainCanvasProps {
   children: React.ReactNode;
   showGif?: boolean;
+  isFinalScore?: boolean;
 }
 
-export const MainCanvas: React.FC<MainCanvasProps> = ({ children, showGif = false }) => {
+export const MainCanvas: React.FC<MainCanvasProps> = ({ children, showGif = false, isFinalScore = false }) => {
+  if (isFinalScore) {
+    return (
+      <div className="relative w-[1920px] h-[1080px] overflow-hidden bg-black">
+        {/* Main Content card for final score */}
+        <div
+          className="absolute"
+          style={{
+            width: '2088px',
+            height: '1160px',
+            top: '-40px',
+            left: '-84px',
+            borderRadius: '42px',
+            background: '#F4FDFF',
+          }}
+        >
+          {/* Children content wrapper */}
+          <div className="relative z-10 w-full h-full">
+            {children}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="relative w-[1920px] h-[1080px] bg-background-sheet overflow-hidden">
       {/* Aurora gradient layer */}
-      <div 
+      <div
         className="absolute w-[1920px] h-[1080px] bg-gradient-aurora backdrop-blur-global"
         style={{ top: 0, left: 0 }}
       />
 
       {/* Cloud overlay - positioned above aurora but behind main content */}
-      <div 
+      <div
         className="absolute opacity-40"
-        style={{ 
-          top: '-147px', 
+        style={{
+          top: '-147px',
           left: 0,
           width: '1920px',
           height: '1227px',
@@ -31,12 +56,12 @@ export const MainCanvas: React.FC<MainCanvasProps> = ({ children, showGif = fals
       </div>
 
       {/* Ellipses with blur */}
-      <div 
+      <div
         className="absolute rounded-full"
-        style={{ 
-          width: '912px', 
-          height: '912px', 
-          top: '-294px', 
+        style={{
+          width: '912px',
+          height: '912px',
+          top: '-294px',
           left: '-134px',
           background: '#86A5DF',
           opacity: 0.5,
@@ -44,12 +69,12 @@ export const MainCanvas: React.FC<MainCanvasProps> = ({ children, showGif = fals
           zIndex: 1,
         }}
       />
-      <div 
+      <div
         className="absolute rounded-full"
-        style={{ 
-          width: '760px', 
-          height: '760px', 
-          top: '394px', 
+        style={{
+          width: '760px',
+          height: '760px',
+          top: '394px',
           left: '-147px',
           background: '#90E0EF',
           opacity: 0.5,
@@ -57,12 +82,12 @@ export const MainCanvas: React.FC<MainCanvasProps> = ({ children, showGif = fals
           zIndex: 1,
         }}
       />
-      <div 
+      <div
         className="absolute rounded-full"
-        style={{ 
-          width: '933px', 
-          height: '933px', 
-          top: '-335px', 
+        style={{
+          width: '933px',
+          height: '933px',
+          top: '-335px',
           left: '704px',
           background: '#00B4D8',
           opacity: 0.5,
@@ -70,35 +95,35 @@ export const MainCanvas: React.FC<MainCanvasProps> = ({ children, showGif = fals
           zIndex: 1,
         }}
       />
-      <div 
+      <div
         className="absolute rounded-full"
-        style={{ 
-          width: '862px', 
-          height: '862px', 
-          top: '162px', 
+        style={{
+          width: '862px',
+          height: '862px',
+          top: '162px',
           left: '322px',
           background: '#0077B6',
-          opacity: 0.5,
+          opacity: 1,
           filter: 'blur(440px)',
           zIndex: 1,
         }}
       />
-      <div 
+      <div
         className="absolute rounded-full"
-        style={{ 
-          width: '862px', 
-          height: '1390px', 
-          top: '-134px', 
+        style={{
+          width: '862px',
+          height: '1390px',
+          top: '-134px',
           left: '1413px',
           background: '#CAF0F8',
-          opacity: 0.5,
+          opacity: 1,
           filter: 'blur(440px)',
           zIndex: 1,
         }}
       />
 
       {/* Main Content card */}
-      <div 
+      <div
         className="absolute backdrop-blur-main-content"
         style={{
           width: '1625px',
@@ -108,12 +133,11 @@ export const MainCanvas: React.FC<MainCanvasProps> = ({ children, showGif = fals
           borderRadius: '50px',
           border: '0.72px solid #FFFFFF',
           background: 'linear-gradient(112.86deg, rgba(255,255,255,0.4) -6.68%, rgba(255,255,255,0.12) 45.63%, rgba(255,255,255,0.4) 103.45%)',
-          boxShadow: '0px 43.63px 69.16px 0px rgba(0,0,0,0.63)',
           zIndex: 10,
         }}
       >
         {/* Content Container - matching exact specs */}
-        <div 
+        <div
           className="absolute backdrop-blur-main-content"
           style={{
             width: '1625px',
@@ -123,13 +147,12 @@ export const MainCanvas: React.FC<MainCanvasProps> = ({ children, showGif = fals
             borderRadius: '50px',
             border: '0.72px solid #FFFFFF',
             background: 'linear-gradient(112.86deg, rgba(255,255,255,0.4) -6.68%, rgba(255,255,255,0.12) 45.63%, rgba(255,255,255,0.4) 103.45%)',
-            boxShadow: '0px 43.63px 69.16px 0px rgba(0,0,0,0.63)',
           }}
         >
           {/* Rectangle 1 (third rectangle) - positioned relative to main canvas coordinates */}
           {/* top: 112px from main canvas - 80px (Content Container top) = 32px */}
           {/* left: 189px from main canvas - 148px (Content Container left) = 41px */}
-          <div 
+          <div
             className="absolute bg-rectangle-1-bg"
             style={{
               width: '1542px',
@@ -140,9 +163,9 @@ export const MainCanvas: React.FC<MainCanvasProps> = ({ children, showGif = fals
               zIndex: 1,
             }}
           />
-          
+
           {/* Children content wrapper - positioned relative to Rectangle 1 */}
-          <div 
+          <div
             className="relative z-10"
             style={{
               width: '1542px',
@@ -161,18 +184,18 @@ export const MainCanvas: React.FC<MainCanvasProps> = ({ children, showGif = fals
         <div
           className="absolute z-20"
           style={{
-            width: '200px',
+            width: '300px',
             height: '100px',
             top: '752.69px',
             left: '119.46px',
-            transform: 'rotate(2.56deg)',
+            transform: 'rotate(-3.5deg)',
           }}
           aria-hidden="true"
         >
           <div
             className="relative rounded-2xl"
             style={{
-              width: '174px',
+              width: '235px',
               minHeight: '56px',
               background: '#FFFFFF',
               border: '2px solid #3CABDA',
@@ -200,8 +223,8 @@ export const MainCanvas: React.FC<MainCanvasProps> = ({ children, showGif = fals
             <div
               style={{
                 position: 'absolute',
-                bottom: '-12px',
-                left: '28px',
+                bottom: '-16px',
+                left: '143px',
                 width: 0,
                 height: 0,
                 borderLeft: '12px solid transparent',
@@ -213,8 +236,8 @@ export const MainCanvas: React.FC<MainCanvasProps> = ({ children, showGif = fals
             <div
               style={{
                 position: 'absolute',
-                bottom: '-9px',
-                left: '30px',
+                bottom: '-10px',
+                left: '145px',
                 width: 0,
                 height: 0,
                 borderLeft: '10px solid transparent',

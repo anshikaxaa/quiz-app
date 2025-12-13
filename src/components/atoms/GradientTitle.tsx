@@ -12,10 +12,10 @@ export const GradientTitle: React.FC<GradientTitleProps> = ({
   const gradientStyle: React.CSSProperties = {
     fontFamily: "'DM Serif Display', serif",
     fontStyle: 'italic',
-    fontWeight: 400,
+    fontWeight: 550,
     fontSize: '90px',
-    lineHeight: '24px',
-    letterSpacing: '-4px',
+    lineHeight: '100px',
+    letterSpacing: '-1px',
     textAlign: 'center',
     display: 'inline-block',
     background: 'linear-gradient(90deg, #15313D 0%, #3CABDA 100%)',

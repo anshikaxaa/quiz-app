@@ -119,9 +119,9 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
       <div
         style={{
           position: 'absolute',
-          top: '239px', // 200px (subtitle top) + 24px (subtitle height) + 15px (gap)
-          left: '591.5px', // Same left as subtitle for centering
-          width: '359px', // Same width as subtitle
+          top: '299px', 
+          left: '331.5px', // Same left as subtitle for centering
+          width: '889px', // Same width as subtitle
           display: 'flex',
           justifyContent: 'center',
         }}

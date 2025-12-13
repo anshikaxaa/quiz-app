@@ -28,15 +28,14 @@ export const FinalScore: React.FC<FinalScoreProps> = ({ score, onStartAgain }) =
   }, [score]);
 
   return (
-    <MainCanvas>
+    <MainCanvas isFinalScore={true}>
       <div className="relative w-full h-full overflow-visible">
         {/* Keep Learning! pill */}
         <div
-          className="bg-white flex items-center justify-center"
+          className="absolute bg-white flex items-center justify-center"
           style={{
-            position: 'absolute',
-            top: '225px', // 337 - 112 = 225px from Rectangle 1 top
-            left: '651px', // 840 - 189 = 651px from Rectangle 1 left
+            top: '337px',
+            left: '840px',
             width: '239px',
             height: '45px',
             borderRadius: '8px',
@@ -65,44 +64,38 @@ export const FinalScore: React.FC<FinalScoreProps> = ({ score, onStartAgain }) =
 
         {/* Your Final score is */}
         <div
+          className="absolute flex items-center justify-center"
           style={{
-            position: 'absolute',
-            top: '331px', // 443 - 112 = 331px from Rectangle 1 top
-            left: '312px', // 501 - 189 = 312px from Rectangle 1 left
+            top: '443px',
+            left: '501px',
             width: '919px',
-            height: '61px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
+            //minheight: '100px',
           }}
         >
           <p
             className="gradient-text text-center"
             style={{
               fontFamily: 'DM Serif Display, serif',
-              fontWeight: 400,
+              fontWeight: 550,
               fontStyle: 'italic',
-              fontSize: '60px',
-              lineHeight: '24px',
-              letterSpacing: '-4px',
+              fontSize: '65px',
+              lineHeight: '78px',
+              letterSpacing: '-1px',
               margin: 0,
             }}
           >
-            Your Final score is
+            Your Final Score is
           </p>
         </div>
 
         {/* Score number */}
         <div
+          className="absolute flex items-center justify-center"
           style={{
-            position: 'absolute',
-            top: '411px', // 523 - 112 = 411px from Rectangle 1 top
-            left: '648px', // 837 - 189 = 648px from Rectangle 1 left
+            top: '523px',
+            left: '837px',
             width: '206px',
-            height: '124.68px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
+            height: '150px',
           }}
           aria-live="polite"
           aria-atomic="true"
@@ -111,11 +104,11 @@ export const FinalScore: React.FC<FinalScoreProps> = ({ score, onStartAgain }) =
             className="gradient-text"
             style={{
               fontFamily: 'DM Serif Display, serif',
-              fontWeight: 400,
+              fontWeight: 550,
               fontStyle: 'italic',
               fontSize: '120px',
-              lineHeight: '24px',
-              letterSpacing: '-4px',
+              lineHeight: '154px',
+              letterSpacing: '-0.2px',
             }}
             aria-label={`Score: ${displayScore} percent`}
           >
@@ -125,26 +118,23 @@ export const FinalScore: React.FC<FinalScoreProps> = ({ score, onStartAgain }) =
 
         {/* Percentage symbol */}
         <div
+          className="absolute flex items-center justify-center"
           style={{
-            position: 'absolute',
-            top: '449px', // 561 - 112 = 449px from Rectangle 1 top
-            left: '854px', // 1043 - 189 = 854px from Rectangle 1 left
+            top: '583px',
+            left: '1043px',
             width: '53px',
             height: '24px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
           }}
         >
           <span
             className="gradient-text"
             style={{
               fontFamily: 'DM Serif Display, serif',
-              fontWeight: 400,
+              fontWeight: 550,
               fontStyle: 'italic',
               fontSize: '60px',
-              lineHeight: '24px',
-              letterSpacing: '-4px',
+              lineHeight: '74px',
+              letterSpacing: '-1px',
             }}
           >
             %
@@ -152,35 +142,26 @@ export const FinalScore: React.FC<FinalScoreProps> = ({ score, onStartAgain }) =
         </div>
 
         {/* Start Again button */}
-        <div
+        <button
+          className="absolute smart-animate focus-visible-ring bg-question-bg border border-[#96E5FF] font-semi-bold text-option text-primary-text"
+          onClick={onStartAgain}
           style={{
-            position: 'absolute',
-            top: '538px', // 650 - 112 = 538px from Rectangle 1 top
-            left: '560px', // 749 - 189 = 560px from Rectangle 1 left
-            width: '422px',
-            display: 'flex',
-            justifyContent: 'center',
+            top: '757px',
+            left: '860px',
+            width: '200px',
+            height: '50px',
+            borderRadius: '10px',
+            borderWidth: '1px',
+            padding: '12px 40px',
+            fontWeight: 600,
+            fontSize: '22px',
+            lineHeight: '24px',
+            letterSpacing: '-0.31px',
           }}
+          aria-label="Start quiz again"
         >
-          <button
-            onClick={onStartAgain}
-            className="smart-animate focus-visible-ring bg-question-bg border border-[#96E5FF] font-semi-bold text-option text-primary-text"
-            style={{
-              width: '200px',
-              height: '60px',
-              borderRadius: '10px',
-              borderWidth: '1px',
-              padding: '15px 40px',
-              fontWeight: 600,
-              fontSize: '22px',
-              lineHeight: '24px',
-              letterSpacing: '-0.31px',
-            }}
-            aria-label="Start quiz again"
-          >
-            Start Again
-          </button>
-        </div>
+          Start Again
+        </button>
       </div>
     </MainCanvas>
   );
