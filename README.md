@@ -1,185 +1,105 @@
-# Quiz App - Pixel-Perfect Implementation
+A modern, interactive quiz application built with Next.js, featuring a beautiful UI with animated backgrounds and smooth user experience.
 
-A desktop-only React + TypeScript quiz application built with Next.js and Tailwind CSS, designed to match exact Figma specifications (1920×1080).
+## Tech Stack Used
 
-## Features
+- **Framework**: Next.js
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **UI Components**: React with custom components
+- **Build Tool**: Next.js built-in build system
+- **Deployment**: Ready for Vercel/Netlify deployment
 
-- 🎨 Pixel-perfect glassmorphism design with exact colors, gradients, and blur effects
-- 📐 Absolute positioning matching Figma coordinates
-- ♿ Full accessibility support (ARIA, keyboard navigation, focus styles)
-- 🎯 4-question quiz flow with final score screen
-- 🎭 Atomic design component structure
-- ⚡ Optimized animations with `prefers-reduced-motion` support
+## Key Features Implemented
 
-## Getting Started
+- *Pixel-Perfect Visual Design*
+Multi-layered canvas background with gradient aurora effects, glassmorphism styling, backdrop blur, and gradient borders, optimized for a 1920×1080 desktop experience.
+
+- *Interactive Quiz Flow*
+Smooth navigation across questions with Previous/Next controls, real-time score calculation, visual progress indicators, and interactive multiple-choice answer selection.
+
+- *Final Score Experience*
+Dedicated results screen with animated score reveal and a “Start Again” option to restart the quiz seamlessly.
+
+- *User Experience & Accessibility*
+Keyboard-navigable interface with proper ARIA labels, focus states, and smooth micro-interactions for an accessible and intuitive experience.
+
+- *Performance & Responsiveness*
+Optimized rendering with static generation and efficient asset handling, ensuring fast load times and adaptive behavior across screen sizes.
+
+- *Technical Architecture*
+Built with TypeScript for full type safety, modular and reusable React components, hook-based state management, and Next.js optimizations such as code splitting.
+
+
+## Setup Instructions
+
+### Prerequisites
+- Node.js 18.x or higher
+- npm or yarn package manager
 
 ### Installation
 
-```bash
-npm install
-# or
-yarn install
-# or
-pnpm install
-```
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd quizapp
+   ```
 
-### Development
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-```
+3. **Run development server**
+   ```bash
+   npm run dev
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. **Open your browser**
+   Navigate to `http://localhost:3000`
 
-### Production Build
+### Build for Production
 
 ```bash
 npm run build
 npm start
 ```
 
-## Project Structure
+### Deployment
 
-```
-src/
-  assets/         # Images (cloud.png, zcXoe8rni.gif)
-  styles/         # Tailwind CSS and global styles
-  components/
-    atoms/        # Basic building blocks (Button, GradientTitle, ProgressBar)
-    molecules/    # Simple component combinations (AnswerOption, NavigationButtons, ProgressSteps)
-    organisms/    # Complex UI components (MainCanvas, QuestionCard)
-    layout/       # Layout components
-  pages/          # Next.js pages (index.tsx, FinalScore.tsx)
-  hooks/          # Custom React hooks (useQuizState.ts)
-  utils/          # Utility functions
-  data/           # Quiz data (questions.ts)
-```
+The app is ready to deploy on:
+- *Vercel*
+- *Netlify*
+- *Other platforms*
 
-## Asset Replacement
+## Assumptions Made
 
-### Adding cloud.png
+*Design Assumptions*
+- The interface is primarily designed for a 1920×1080 desktop resolution.
+- The color palette, typography, and visual style strictly follow the provided design specifications.
+- Animation durations are tuned for clarity and smoothness, with the score animation set to approximately 2 seconds.
 
-1. Place `cloud.png` in the `src/assets/` folder
-2. Open `src/components/organisms/MainCanvas.tsx`
-3. Find the cloud overlay section (around line 30)
-4. Import the image: `import cloudImage from '@/assets/cloud.png'`
-5. Replace the placeholder div with:
-   ```tsx
-   <img 
-     src={cloudImage} 
-     alt="" 
-     className="w-full h-full object-cover" 
-     style={{ mixBlendMode: 'multiply' }} 
-   />
-   ```
+*Technical Assumptions*
+- The application targets modern browsers that fully support CSS Grid, Flexbox, and backdrop-filter.
+- A desktop-first approach is followed, with responsive adjustments for smaller screen sizes.
+- Quiz data is defined as static configuration and can be extended to a dynamic API-based source if required.
 
-### Adding zcXoe8rni.gif
+*Functional Assumptions*
+- Scoring is calculated as a simple percentage based on the number of correct answers.
+- The quiz follows a linear navigation flow, allowing users to move forward and backward between questions.
+- Quiz state is maintained only for the active session and resets on restart or page refresh.
 
-1. Place `zcXoe8rni.gif` in the `src/assets/` folder
-2. Open `src/components/organisms/MainCanvas.tsx`
-3. Find the GIF placeholder section (around line 120)
-4. Import the image: `import gifImage from '@/assets/zcXoe8rni.gif'`
-5. Replace the placeholder div with:
-   ```tsx
-   <img 
-     src={gifImage} 
-     alt="" 
-     className="w-full h-full object-contain" 
-   />
-   ```
+## Time Spent on the Assignment
 
-## Fonts
+*Development Time Breakdown*
+- Initial Setup & Planning: ~1.5 hours
+- Component Architecture & Structuring: ~3 hours
+- UI Implementation (Layouts & Screens): ~6.5 hours
+- Background Effects & Visual Styling: ~4 hours
+- Quiz Logic & State Management: ~3 hours
+- Testing, Debugging & Refinements: ~2 hours
+- Documentation & Final Review: ~1 hour
+**Total Time**: Approximately 21 hours
 
-The following fonts are automatically imported via Google Fonts:
 
-- **DM Serif Display** (italic) - Used for titles
-- **Inter** (semi-bold) - Used for questions and options
-- **Caveat Brush** - Used for decorative "Best of Luck!" text
 
-Fonts are configured in `src/styles/globals.css`. If you need to use local fonts instead:
 
-1. Download the font files
-2. Place them in `src/assets/fonts/`
-3. Update `@import` statements in `globals.css` to use `@font-face` declarations
-
-## Design Specifications
-
-### Colors & Gradients
-- Background: `#FFFFFF`
-- Aurora gradient: `linear-gradient(107.96deg, #BECFEE 0%, #71C6E2 50%, #D9F4FA 75%, #BECFEE 100%)`
-- Primary text: `#15313D`
-- Title gradient: `linear-gradient(90deg, #15313D 0%, #3CABDA 100%)`
-
-### Blur Values
-- Global backdrop blur: `200px`
-- Ellipse blur: `440px`
-- Main content backdrop blur: `13.94609260559082px`
-
-### Layout
-- Design size: `1920px × 1080px`
-- Main content card: `1625px × 920px` at `top: 80px, left: 148px`
-- Rectangle 1 (inner content): `1542px × 856px` at `top: 112px, left: 189px`
-
-## Accessibility Checklist
-
-- ✅ Semantic HTML (`<main>`, `<header>`, `<nav>`, `<section>`)
-- ✅ ARIA attributes (`aria-label`, `aria-live`, `aria-checked`, `role`)
-- ✅ Keyboard navigation (Arrow keys, Enter/Space, Tab)
-- ✅ Visible focus indicators
-- ✅ Respects `prefers-reduced-motion`
-- ✅ Screen reader friendly labels
-
-## Keyboard Navigation
-
-- **Arrow Up/Down**: Navigate between answer options
-- **Arrow Left/Right**: Navigate between questions
-- **Enter/Space**: Select answer or submit
-- **Tab**: Navigate through interactive elements
-
-## Quiz Flow
-
-1. **Frames 1-4**: Individual question screens with progress indicator
-2. **Frame 5**: Final score screen with percentage and "Start Again" button
-
-### Questions
-
-1. What sound does a cat make? → **Meow-Meow**
-2. What would you probably find in your fridge? → **Ice Cream**
-3. What color are bananas? → **Yellow**
-4. How many stars are in the sky? → **Infinite**
-
-## Pixel-Perfect Verification
-
-To verify pixel-perfect accuracy:
-
-1. Open the app in a browser at 1920×1080 resolution
-2. Compare with Figma design using browser DevTools overlay
-3. Check exact positioning using absolute coordinates
-4. Verify colors using color picker
-5. Test blur effects match specifications
-6. Verify font sizes, weights, and letter spacing
-
-## Technologies
-
-- **Next.js 14** - React framework
-- **TypeScript** - Type safety
-- **Tailwind CSS** - Utility-first CSS
-- **React 18** - UI library
-
-## Performance Optimizations
-
-- Lazy loading for GIF asset (when implemented)
-- Optimized animations with `prefers-reduced-motion`
-- CSS custom properties for repeated gradients
-- Efficient re-renders with React hooks
-
-## Notes
-
-- The design is desktop-only (1920×1080)
-- All measurements and colors match exact Figma specifications
-- Components use absolute positioning for pixel-perfect layout
-- The app scales down on smaller screens but maintains aspect ratio
